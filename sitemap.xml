@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://turkic-nlp.github.io/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://turkic-nlp.github.io/textbook/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://turkic-nlp.github.io/textbook/hakimov-2026-nlp-across-turkic-languages.pdf</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://turkic-nlp.github.io/toolkit/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://turkic-nlp.github.io/book/</loc><lastmod>2026-11-21</lastmod></url>
+  <url><loc>https://turkic-nlp.github.io/book/book-info.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/01-turkic-world.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/02-computational-phenotype.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/03-scripts-orthography.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/04-corpora-at-scale.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/05-morphological-structure.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/06-finite-state-morphology.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/07-neural-morphology.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/08-syntax-ud.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/09-sequence-labeling.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/10-machine-translation.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/11-speech-technologies.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/12-pretrained-lms.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/13-meaning-retrieval.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/14-generation-dialogue.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/15-evaluation-benchmarks.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/16-cross-lingual-transfer.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/17-endangered-ethics.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/appendix-a.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/appendix-b.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/appendix-c.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/chapters/appendix-d.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/index.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/preface.html</loc></url>
+  <url><loc>https://turkic-nlp.github.io/book/references.html</loc></url>
+</urlset>
