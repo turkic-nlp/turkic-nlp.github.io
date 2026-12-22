@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Turkic NLP — Toolkit and Book for 24 Languages</title>
-  <meta name="description" content="Open-source NLP for 24 Turkic languages: the TurkicNLP Python toolkit (morphology, parsing, translation, speech recognition, LLM backend) and a free online book on methods and applications." />
+  <meta name="description" content="Open-source NLP for 24 Turkic languages: the TurkicNLP Python toolkit (dictionary look-up, morphology, parsing, translation, speech recognition, LLM backend; one pip install) and a free online book on methods and applications." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Spectral:wght@400;600&display=swap" rel="stylesheet" />
@@ -36,12 +36,13 @@
         <div class="badge">Open · Research-backed · Community-driven</div>
         <h1 class="hero-title">NLP for all 24 Turkic languages.</h1>
         <p class="hero-subtitle">
-          A pip-installable Python toolkit that takes text and speech to annotated output across the whole language family, and a free online book on the methods behind it.
+          A Python toolkit that takes text and speech to annotated output across the whole language family, with a dictionary for every language and a single <code>pip install</code>. A free online book explains the methods behind it.
         </p>
         <div class="hero-meta">
           <span class="pill">24 languages</span>
-          <span class="pill">Morphology &amp; parsing</span>
+          <span class="pill">Lexicon</span>
           <span class="pill">Speech recognition</span>
+          <span class="pill">Morphology &amp; parsing</span>
           <span class="pill">LLM backend</span>
           <span class="pill">Open book</span>
         </div>
@@ -51,16 +52,17 @@
         </div>
       </div>
       <div class="hero-visual">
-        <h2>What's new</h2>
-        <ul class="new-list">
-          <li><span class="tag">book</span><span><a href="/textbook/">NLP Across Turkic Languages</a>: 17 chapters, exercises and TurkicNLP practicals, free online</span></li>
-          <li><span class="tag">speech</span><span>Speech recognition for 20 Turkic languages, from audio straight into the pipeline</span></li>
-          <li><span class="tag">llm</span><span>Morphology, NER, translation, sentiment and spelling with any LLM, for all 24 languages</span></li>
-          <li><span class="tag">morph</span><span>Hybrid FST + neural morpheme tokenizer: 89% exact segmentation across 20 languages</span></li>
-        </ul>
-        <div class="install-pill" style="margin-top:1rem;">
-          <span class="prompt">$</span> pip install "turkicnlp[all]"
+        <h2>New in TurkicNLP 0.6</h2>
+        <div class="install-pill">
+          <span class="prompt">$</span> pip install turkicnlp
         </div>
+        <ul class="new-list">
+          <li><span class="tag">install</span><span>One command installs every component, speech included, on Linux, macOS and Windows</span></li>
+          <li><span class="tag">lexicon</span><span><a href="/toolkit/#lexicon">Dictionary look-up for all 24 languages</a>: translations, senses and forms for any inflected word, in any of its scripts</span></li>
+          <li><span class="tag">speech</span><span><a href="/toolkit/#speech">Speech recognition for 20 languages</a>, from audio straight into the pipeline, with no separate environment</span></li>
+          <li><span class="tag">lemma</span><span><a href="/toolkit/#morphology">Lemmatizer for every language</a>, backed by the lexicon</span></li>
+          <li><span class="tag">book</span><span><a href="/textbook/">NLP Across Turkic Languages</a>: 17 chapters with exercises, free online</span></li>
+        </ul>
       </div>
     </section>
 
@@ -72,7 +74,7 @@
         <div class="card">
           <div class="card-icon">🔧</div>
           <h3>The Toolkit</h3>
-          <p>A Stanza-style modular pipeline with seven backend families: rule-based, Apertium FSTs, Stanza, multilingual Glot500 models, NLLB-200, Omnilingual ASR, and any LLM you choose.</p>
+          <p>A Stanza-style modular pipeline with eight backend families: rule-based, the TurkicLex lexicon, Apertium FSTs, Stanza, multilingual Glot500 models, NLLB-200, Omnilingual ASR, and any LLM you choose. One <code>pip install</code> covers them all.</p>
           <p>It handles Latin, Cyrillic, Perso-Arabic and Old Turkic runes natively. Text in a script without models is transliterated automatically and mapped back.</p>
           <div class="actions" style="margin-top:1rem;">
             <a class="button primary" href="/toolkit/">Get started</a>
@@ -98,8 +100,18 @@
     <section class="section">
       <div class="section-badge">Toolkit capabilities</div>
       <h2 class="section-title">Everything you need to build Turkic NLP systems</h2>
-      <p class="section-lead">Fifteen pipeline processors with a backend switch on each. Pick what you need, chain it together, and export to CoNLL-U or JSON.</p>
+      <p class="section-lead">Sixteen pipeline processors with a backend switch on each. Pick what you need, chain it together, and export to CoNLL-U or JSON.</p>
       <div class="grid">
+        <div class="card">
+          <div class="card-icon">📕</div>
+          <h3>Lexicon</h3>
+          <p>Look up any word, inflected or not, in <a href="https://github.com/turkic-nlp/turkic-lex" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">TurkicLex</a>: lemma, part of speech, translations, senses, forms and related words for all 24 languages.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🎙️</div>
+          <h3>Speech Recognition</h3>
+          <p>Omnilingual ASR for 20 Turkic languages, with transcripts in each language's script. <code>Pipeline.from_audio</code> runs speech → text → analysis. Part of the normal installation.</p>
+        </div>
         <div class="card">
           <div class="card-icon">🔤</div>
           <h3>Tokenization &amp; Scripts</h3>
@@ -108,7 +120,7 @@
         <div class="card">
           <div class="card-icon">🧬</div>
           <h3>Morphological Analysis</h3>
-          <p>Apertium FSTs for 20 languages through Python-native HFST, plus Glot500 neural UPOS, features and lemmas for 22.</p>
+          <p>Apertium FSTs for 20 languages through Python-native HFST, plus Glot500 neural UPOS, features and lemmas for 22. The lexicon fills gaps and gives every language a lemmatizer.</p>
         </div>
         <div class="card">
           <div class="card-icon">✂️</div>
@@ -119,11 +131,6 @@
           <div class="card-icon">🏷️</div>
           <h3>POS, Parsing &amp; NER</h3>
           <p>Neural taggers and parsers for 15 languages: official and custom-trained Stanza models, and multilingual Glot500. NER for Turkish and Kazakh, and for every language through the LLM backend.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🎙️</div>
-          <h3>Speech Recognition</h3>
-          <p>Omnilingual ASR for 20 Turkic languages, with transcripts in each language's script. <code>Pipeline.from_audio</code> runs speech → text → analysis.</p>
         </div>
         <div class="card">
           <div class="card-icon">🤖</div>
@@ -182,7 +189,7 @@
     <section class="section">
       <div class="section-badge">Language coverage</div>
       <h2 class="section-title">24 Turkic languages and growing</h2>
-      <p class="section-lead">From well-resourced Turkish to endangered Siberian varieties. Labels show the trained components. The LLM backend adds morphology, NER, translation, sentiment and spelling for every language.</p>
+      <p class="section-lead">From well-resourced Turkish to endangered Siberian varieties. Every language has a lexicon and a dictionary lemmatizer. Labels show what comes on top. The LLM backend adds morphology, NER, translation, sentiment and spelling for every language.</p>
       <div class="lang-grid">
         <div class="lang-pill full"><span class="lang-name">Turkish</span><span class="lang-code">tur</span><span class="lang-level">Full + NER</span></div>
         <div class="lang-pill full"><span class="lang-name">Kazakh</span><span class="lang-code">kaz</span><span class="lang-level">Full + NER</span></div>
@@ -194,7 +201,7 @@
         <div class="lang-pill full"><span class="lang-name">Bashkir</span><span class="lang-code">bak</span><span class="lang-level">Full pipeline</span></div>
         <div class="lang-pill full"><span class="lang-name">Turkmen</span><span class="lang-code">tuk</span><span class="lang-level">Full pipeline</span></div>
         <div class="lang-pill morph"><span class="lang-name">Crimean Tatar</span><span class="lang-code">crh</span><span class="lang-level">Morph + MT + ASR</span></div>
-        <div class="lang-pill morph"><span class="lang-name">S. Azerbaijani</span><span class="lang-code">azb</span><span class="lang-level">MT + ASR</span></div>
+        <div class="lang-pill morph"><span class="lang-name">S. Azerbaijani</span><span class="lang-code">azb</span><span class="lang-level">Lexicon + MT + ASR</span></div>
         <div class="lang-pill morph"><span class="lang-name">Sakha</span><span class="lang-code">sah</span><span class="lang-level">Morph + Parse + ASR</span></div>
         <div class="lang-pill morph"><span class="lang-name">Karakalpak</span><span class="lang-code">kaa</span><span class="lang-level">Morph + Parse + ASR</span></div>
         <div class="lang-pill morph"><span class="lang-name">Kumyk</span><span class="lang-code">kum</span><span class="lang-level">Morph + Parse + ASR</span></div>
@@ -207,9 +214,9 @@
         <div class="lang-pill morph"><span class="lang-name">Tuvan</span><span class="lang-code">tyv</span><span class="lang-level">Morphology</span></div>
         <div class="lang-pill morph"><span class="lang-name">Khalaj</span><span class="lang-code">klj</span><span class="lang-level">Neural morph</span></div>
         <div class="lang-pill morph"><span class="lang-name">Ottoman Turkish</span><span class="lang-code">ota</span><span class="lang-level">Morph + Parse</span></div>
-        <div class="lang-pill morph"><span class="lang-name">Old Turkic</span><span class="lang-code">otk</span><span class="lang-level">Transliteration</span></div>
+        <div class="lang-pill morph"><span class="lang-name">Old Turkic</span><span class="lang-code">otk</span><span class="lang-level">Lexicon + translit.</span></div>
       </div>
-      <p class="small" style="margin-top:1.2rem;">"Full pipeline" means tokenization, FST and neural morphology, POS, lemmas, dependency parsing, NLLB translation and embeddings, and speech recognition.</p>
+      <p class="small" style="margin-top:1.2rem;">"Full pipeline" means lexicon, tokenization, FST and neural morphology, POS, lemmas, dependency parsing, NLLB translation and embeddings, and speech recognition.</p>
     </section>
 
     <div class="divider"></div>

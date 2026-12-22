@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TurkicNLP Toolkit — Python NLP for 24 Turkic Languages</title>
-  <meta name="description" content="A pip-installable Python toolkit for 24 Turkic languages: tokenization, morphology, morpheme segmentation, POS tagging, parsing, NER, translation, embeddings, speech recognition and an LLM backend." />
+  <meta name="description" content="One pip install for 24 Turkic languages: dictionary look-up, tokenization, morphology, morpheme segmentation, POS tagging, parsing, NER, translation, embeddings, speech recognition and an LLM backend." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Spectral:wght@400;600&display=swap" rel="stylesheet" />
@@ -33,16 +33,16 @@
     <!-- ── Hero ─────────────────────────────────────────────────────── -->
     <section class="hero">
       <div class="hero-card">
-        <div class="badge">Toolkit · v0.5</div>
+        <div class="badge">Toolkit · v0.6.1</div>
         <h1 class="hero-title">The TurkicNLP Toolkit</h1>
         <p class="hero-subtitle">
-          A modular, pip-installable Python library for the whole Turkic language family. Text and speech go in; tokens, morphemes, morphology, POS tags, dependency trees, entities, translations, embeddings and transcripts come out of one Stanza-style pipeline.
+          A modular Python library for the whole Turkic language family. Text and speech go in; dictionary entries, tokens, morphemes, morphology, POS tags, dependency trees, entities, translations, embeddings and transcripts come out of one Stanza-style pipeline.
         </p>
         <div class="hero-meta">
           <span class="pill">24 languages</span>
-          <span class="pill">15 processors</span>
-          <span class="pill">7 backend families</span>
-          <span class="pill">Python 3.10 – 3.12</span>
+          <span class="pill">16 processors</span>
+          <span class="pill">8 backend families</span>
+          <span class="pill">Python 3.11 – 3.14</span>
           <span class="pill">Apache 2.0</span>
         </div>
         <div class="actions">
@@ -52,12 +52,14 @@
         </div>
       </div>
       <div class="hero-visual">
-        <h2>Installation</h2>
-        <p>A small core, plus one extra per component group:</p>
-<pre style="margin-top:0.4rem;"><code><span class="o">$</span> pip install turkicnlp            <span class="c"># core</span>
-<span class="o">$</span> pip install <span class="s">"turkicnlp[all]"</span>     <span class="c"># all text components</span>
-<span class="o">$</span> pip install <span class="s">"turkicnlp[all,asr]"</span> <span class="c"># + speech (own env)</span></code></pre>
-        <p class="small">Models are downloaded at runtime into <code>~/.turkicnlp</code>, never bundled in the pip package. <a href="#install" style="color:var(--accent);text-decoration:underline;">All extras →</a></p>
+        <h2>One command, everything included</h2>
+        <div class="install-pill"><span class="prompt">$</span> pip install turkicnlp</div>
+        <ul class="new-list">
+          <li><span class="tag">simpler</span><span>No extras and no separate speech environment. Works on Linux, macOS and Windows.</span></li>
+          <li><span class="tag">lexicon</span><span><a href="#lexicon">Dictionary look-up</a> for all 24 languages</span></li>
+          <li><span class="tag">speech</span><span><a href="#speech">Speech recognition</a> for 20 languages</span></li>
+        </ul>
+        <p class="small" style="margin:0.8rem 0 0;">Models are downloaded on first use into <code>~/.turkicnlp</code>. <a href="#install" style="color:var(--accent);text-decoration:underline;">Installation notes</a> · <a href="https://github.com/turkic-nlp/turkicnlp/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Changelog</a></p>
       </div>
     </section>
 
@@ -65,6 +67,7 @@
       <a href="#glance">At a glance</a>
       <a href="#install">Install</a>
       <a href="#quickstart">Quick start</a>
+      <a href="#lexicon">Lexicon</a>
       <a href="#speech">Speech</a>
       <a href="#llm">LLM backend</a>
       <a href="#morphology">Morphology</a>
@@ -84,13 +87,14 @@
     <section class="section" id="glance">
       <div class="section-badge">At a glance</div>
       <h2 class="section-title">One interface, many backends, every branch of the family</h2>
-      <p class="section-lead">Each component uses the strongest resource available for each language. Where no trained model exists, the LLM backend fills the gap.</p>
+      <p class="section-lead">Each component uses the strongest resource available for each language. Every language has a lexicon, and the LLM backend covers tasks without a trained model.</p>
       <div class="stat-grid">
         <div class="stat"><div class="stat-num">24</div><div class="stat-label">Turkic languages</div><div class="stat-note">Oghuz, Kipchak, Karluk, Siberian, Oghur, Arghu + historical</div></div>
+        <div class="stat"><div class="stat-num">730k+</div><div class="stat-label">Lexicon entries</div><div class="stat-note">TurkicLex open layer, all 24 languages, 7.4 million listed forms</div></div>
+        <div class="stat"><div class="stat-num">20</div><div class="stat-label">Speech recognition</div><div class="stat-note">Omnilingual ASR, output in each language's script</div></div>
         <div class="stat"><div class="stat-num">20</div><div class="stat-label">Apertium FSTs</div><div class="stat-note">Finite-state morphology via Python-native HFST</div></div>
         <div class="stat"><div class="stat-num">22</div><div class="stat-label">Neural morphology</div><div class="stat-note">Glot500 UPOS, UD features &amp; lemmas</div></div>
         <div class="stat"><div class="stat-num">15</div><div class="stat-label">POS &amp; parsing</div><div class="stat-note">9 Stanza (5 custom-trained) + Glot500</div></div>
-        <div class="stat"><div class="stat-num">20</div><div class="stat-label">Speech recognition</div><div class="stat-note">Omnilingual ASR, output in each language's script</div></div>
         <div class="stat"><div class="stat-num">11</div><div class="stat-label">MT &amp; embeddings</div><div class="stat-note">NLLB-200, one shared model</div></div>
         <div class="stat"><div class="stat-num">89%</div><div class="stat-label">Exact morpheme splits</div><div class="stat-note">Hybrid FST + neural, 483 words, 20 languages</div></div>
         <div class="stat"><div class="stat-num">all</div><div class="stat-label">LLM backend</div><div class="stat-note">Morph, NER, MT, sentiment, spelling for all 24</div></div>
@@ -102,36 +106,26 @@
     <!-- ── Install ──────────────────────────────────────────────────── -->
     <section class="section" id="install">
       <div class="section-badge">Installation</div>
-      <h2 class="section-title">Install only what you need</h2>
-      <p class="section-lead">Requires Python 3.10 – 3.12. Installation tests run on Ubuntu, macOS and Windows for every push.</p>
+      <h2 class="section-title">One command installs every component</h2>
+      <p class="section-lead">Python 3.11 – 3.14 on Linux, macOS and Windows. Nothing has to be compiled. Installation is tested on all three systems on every push and every night.</p>
       <div class="split">
-        <div class="feature-wrap">
-          <table class="data-table">
-            <thead><tr><th>Extra</th><th>Adds</th></tr></thead>
-            <tbody>
-              <tr><td><code>turkicnlp</code></td><td>Tokenization, rule-based processing, transliteration, CoNLL-U I/O</td></tr>
-              <tr><td><code>[hfst]</code></td><td>Apertium FST morphology (Linux, macOS)</td></tr>
-              <tr><td><code>[stanza]</code></td><td>Stanza models: tokenize, POS, lemma, depparse, NER</td></tr>
-              <tr><td><code>[transformers]</code></td><td>Glot500 POS / parsing / morphology models</td></tr>
-              <tr><td><code>[translation]</code></td><td>NLLB-200 embeddings and machine translation</td></tr>
-              <tr><td><code>[lid]</code></td><td>GlotLID language identification</td></tr>
-              <tr><td><code>[all]</code></td><td>All text components above (Linux, macOS)</td></tr>
-              <tr><td><code>[asr]</code></td><td>Speech recognition with Omnilingual ASR</td></tr>
-              <tr><td><code>[dev]</code></td><td>pytest, black, ruff, mypy</td></tr>
-            </tbody>
-          </table>
-        </div>
         <div>
-          <div class="highlight">
-            <h3>Two tested environments</h3>
-            <p class="small"><strong>Text:</strong> <code>[all]</code>, with torch 2.10, numpy 2 and transformers 5.</p>
-            <p class="small"><strong>Speech + text:</strong> <code>[all,asr]</code>. <code>omnilingual-asr</code> pins torch 2.8, numpy 1.26 and transformers 4.57. Every text component also works with these versions.</p>
-            <p class="small" style="margin:0;">Lock files for both are in <a href="https://github.com/turkic-nlp/turkicnlp/tree/main/requirements" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">requirements/</a>.</p>
-          </div>
-          <div class="callout">Don't add <code>[asr]</code> to an existing text environment. It downgrades torch, numpy and huggingface_hub, which breaks transformers 5. Create a fresh environment instead.</div>
-          <div class="callout info"><strong>Windows:</strong> everything except Apertium FST morphology works natively. <code>hfst</code> has no Windows wheels, so use WSL if you need FST morphology.</div>
+<pre style="margin-top:0;"><code><span class="o">$</span> python3 -m venv venv
+<span class="o">$</span> source venv/bin/activate   <span class="c"># Windows: venv\Scripts\activate</span>
+<span class="o">$</span> pip install turkicnlp</code></pre>
+          <p class="small">That includes the lexicon, Apertium morphology, Stanza, Glot500, NLLB translation and embeddings, language identification, speech recognition and the LLM backend. Models and data are not in the package. Each is downloaded the first time you use it. <code>turkicnlp.download("kaz")</code> fetches a language's default set ahead of time.</p>
+        </div>
+        <div class="highlight">
+          <h3>Coming from an earlier version?</h3>
+          <ul class="small" style="margin:0.4rem 0 0;">
+            <li>Extras are no longer needed. Older commands such as <code>turkicnlp[all]</code> still work and install the same.</li>
+            <li>Speech recognition no longer needs its own environment.</li>
+            <li>Apertium morphology and speech recognition now work on Windows without WSL.</li>
+            <li>Python 3.10 is no longer supported.</li>
+          </ul>
         </div>
       </div>
+      <div class="callout info"><strong>Macs with Intel processors:</strong> use Python 3.11 or 3.12. Speech recognition is not available there, because PyTorch has no current builds for them. Everything else works. More in the <a href="https://github.com/turkic-nlp/turkicnlp/blob/main/docs/installation.md" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">installation notes</a>.</div>
     </section>
 
     <div class="divider"></div>
@@ -147,14 +141,14 @@
             <div class="step-num">1</div>
             <div>
               <h4>Install the library</h4>
-              <div class="install-pill" style="margin-top:0.6rem;"><span class="prompt">$</span> pip install "turkicnlp[all]"</div>
+              <div class="install-pill" style="margin-top:0.6rem;"><span class="prompt">$</span> pip install turkicnlp</div>
             </div>
           </div>
           <div class="step">
             <div class="step-num">2</div>
             <div>
               <h4>Download models for your language</h4>
-              <p>The model catalog knows which backend to fetch for each language and script.</p>
+              <p>The model catalog knows which backend to fetch for each language and script. The lexicon comes along.</p>
 <pre><code><span class="k">import</span> turkicnlp
 
 turkicnlp.download(<span class="s">"kaz"</span>)</code></pre>
@@ -178,7 +172,7 @@ print(doc.to_conllu())          <span class="c"># or doc.to_dict(full=True)</spa
         </div>
         <div class="highlight">
           <h3>Sensible defaults, full control</h3>
-          <p class="small"><code>Pipeline("kaz")</code> without <code>processors=</code> loads the language's default set: tokenizer, morphology, POS, lemma, features, parsing and NER. Large or optional components (translation, embeddings, ASR, subword tokenization, LLM tasks) load only when you ask for them.</p>
+          <p class="small"><code>Pipeline("kaz")</code> without <code>processors=</code> loads the language's default set: tokenizer, morphology, POS, lemma, features, parsing and NER. Large or optional components (dictionary entries, translation, embeddings, ASR, subword tokenization, LLM tasks) load only when you ask for them.</p>
           <ul class="small" style="margin:0.6rem 0 0;">
             <li>Pick a backend per processor: <code>pos_backend="multilingual_glot500_model"</code></li>
             <li>Pass options as <code>&lt;processor&gt;_&lt;option&gt;</code>: <code>translate_tgt_lang="eng"</code></li>
@@ -193,11 +187,69 @@ print(doc.to_conllu())          <span class="c"># or doc.to_dict(full=True)</spa
 
     <div class="divider"></div>
 
+    <!-- ── Lexicon ──────────────────────────────────────────────────── -->
+    <section class="section" id="lexicon">
+      <div class="section-badge">Lexicon · new in 0.6</div>
+      <h2 class="section-title">A dictionary for all 24 languages</h2>
+      <p class="section-lead"><code>Lexicon</code> looks words up in <a href="https://github.com/turkic-nlp/turkic-lex" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">TurkicLex</a>, a lexical knowledge graph merged from dictionaries, wordnets, Wiktionary, Apertium and corpora. Give it a word in any inflected form and any script of the language.</p>
+
+      <div class="split">
+        <div>
+<pre style="margin-top:0;"><code><span class="k">import</span> turkicnlp
+
+lex = turkicnlp.Lexicon(<span class="s">"kaz"</span>)   <span class="c"># any of the 24 languages</span>
+entry = lex.lookup(<span class="s">"кітаптарды"</span>)[<span class="o">0</span>]
+
+entry.lemma, entry.upos          <span class="c"># ('кітап', 'NOUN')</span>
+entry.analysis.feats             <span class="c"># 'Case=Acc|Number=Plur'</span>
+[t.word <span class="k">for</span> t <span class="k">in</span> entry.translations(<span class="s">"eng"</span>)]
+<span class="c"># ['book', 'books']</span>
+[t.word <span class="k">for</span> t <span class="k">in</span> entry.translations(<span class="s">"tur"</span>)]
+<span class="c"># ['kitap', 'betik']</span>
+entry.senses, entry.forms, entry.cognates, entry.frequency
+
+lex.lemmatize(<span class="s">"балаларымызға"</span>)   <span class="c"># 'бала'</span>
+
+<span class="c"># Entries for every word of a text</span>
+nlp = turkicnlp.Pipeline(<span class="s">"kaz"</span>, processors=[<span class="s">"lexicon"</span>])
+<span class="k">for</span> word <span class="k">in</span> nlp(<span class="s">"Балалар кітап оқыды."</span>).words:
+    <span class="k">if</span> word.entries:
+        print(word.text, word.entries[<span class="o">0</span>].lemma)
+<span class="c"># Балалар бала · кітап кітап · оқыды оқу</span></code></pre>
+        </div>
+        <div>
+          <div class="highlight">
+            <h3>What an entry holds</h3>
+            <ul class="small" style="margin:0.4rem 0 0;">
+              <li>Lemma, part of speech and grammatical features</li>
+              <li>Translations into other Turkic languages, English and more, marked as attested or inferred</li>
+              <li>Senses with definitions and Wikidata links</li>
+              <li>Listed inflected forms, spellings in every script, related words and corpus frequency</li>
+            </ul>
+            <p class="small" style="margin:1rem 0 0;">Lemmatizers, analysers and the morpheme tokenizer use the lexicon automatically. <code>lexicon=False</code> turns that off.</p>
+          </div>
+          <div class="feature-wrap" style="margin-top:1.2rem;">
+            <table class="data-table">
+              <thead><tr><th>Layer</th><th>License</th><th>Download</th></tr></thead>
+              <tbody>
+                <tr><td><code>open</code></td><td>CC BY-SA 4.0</td><td>default</td></tr>
+                <tr><td><code>gpl</code></td><td>GPL-3.0</td><td>on request</td></tr>
+                <tr><td><code>nc</code></td><td>CC BY-NC-SA 4.0</td><td>on request</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="callout">Coverage differs a lot between languages: about 255,000 open entries for Turkish and 43,000 for Kazakh, but only 211 for S. Azerbaijani and 1,139 for Khalaj. <a href="https://github.com/turkic-nlp/turkicnlp/blob/main/docs/lexicon.md#size-and-speed" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Entries and download size per language</a></div>
+    </section>
+
+    <div class="divider"></div>
+
     <!-- ── Speech ───────────────────────────────────────────────────── -->
     <section class="section" id="speech">
-      <div class="section-badge">Speech recognition · new</div>
+      <div class="section-badge">Speech recognition</div>
       <h2 class="section-title">From audio to annotated text in 20 Turkic languages</h2>
-      <p class="section-lead"><code>SpeechRecognizer</code> wraps Meta's <a href="https://github.com/facebookresearch/omnilingual-asr" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Omnilingual ASR</a> behind TurkicNLP conventions: ISO 639-3 codes in, transcripts in each language's own script out. Long recordings are split at pauses.</p>
+      <p class="section-lead"><code>SpeechRecognizer</code> wraps Meta's <a href="https://github.com/facebookresearch/omnilingual-asr" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">Omnilingual ASR</a> behind TurkicNLP conventions: ISO 639-3 codes in, transcripts in each language's own script out. Long recordings are split at pauses. It is part of the normal installation and runs with Hugging Face <code>transformers</code>.</p>
 
       <div class="split">
         <div>
@@ -225,11 +277,12 @@ print(doc.audio_segments)   <span class="c"># time-aligned pieces</span></code><
           </div>
           <p class="small" style="margin-top:1rem;">Accepts file paths, waveforms, raw bytes and Hugging Face <code>datasets</code> audio columns. Stereo input is mixed to mono and resampled to 16 kHz.</p>
           <table class="data-table" style="margin-top:0.6rem;border:1px solid var(--line);border-radius:10px;">
-            <tr><td><code>omniASR_LLM_300M</code></td><td>6.5 GB</td></tr>
+            <tr><td><code>omniASR_LLM_300M</code></td><td>6.6 GB</td></tr>
             <tr><td><code>omniASR_LLM_1B</code> (default)</td><td>9.1 GB · ≈ 6 GB RAM</td></tr>
-            <tr><td><code>omniASR_LLM_7B</code></td><td>31.2 GB · GPU</td></tr>
-            <tr><td><code>omniASR_CTC_300M</code></td><td>1.3 GB · fastest</td></tr>
+            <tr><td><code>omniASR_LLM_7B</code></td><td>32.2 GB · GPU</td></tr>
+            <tr><td><code>omniASR_CTC_300M</code></td><td>1.4 GB · fastest</td></tr>
           </table>
+          <p class="small" style="margin:0.8rem 0 0;">Weights are downloaded on first use. <a href="https://github.com/turkic-nlp/turkicnlp/blob/main/docs/speech-recognition.md" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">All models and options</a></p>
         </div>
       </div>
     </section>
@@ -238,9 +291,9 @@ print(doc.audio_segments)   <span class="c"># time-aligned pieces</span></code><
 
     <!-- ── LLM backend ──────────────────────────────────────────────── -->
     <section class="section" id="llm">
-      <div class="section-badge">LLM backend · new</div>
+      <div class="section-badge">LLM backend</div>
       <h2 class="section-title">Use any LLM for languages without trained models</h2>
-      <p class="section-lead">Five processors can run on a large language model for all 24 languages, including Khakas, Tuvan and Nogai, which have no other neural models. Point the toolkit at a local vLLM or Ollama server, OpenAI, Claude or an in-process Hugging Face model.</p>
+      <p class="section-lead">Five processors can run on a large language model for all 24 languages, including Khakas, Tuvan and Nogai, which have few trained models. Point the toolkit at a local vLLM or Ollama server, OpenAI, Claude or an in-process Hugging Face model.</p>
 
       <div class="split">
         <div class="feature-wrap">
@@ -280,8 +333,8 @@ turkicnlp.llm.ask(<span class="s">"Explain the verb form."</span>, doc=doc)</cod
     <!-- ── Morphology ───────────────────────────────────────────────── -->
     <section class="section" id="morphology">
       <div class="section-badge">Morphology &amp; segmentation</div>
-      <h2 class="section-title">Three ways into Turkic morphology, and a hybrid of them</h2>
-      <p class="section-lead">Apertium finite-state transducers give precise analyses where the lexicon covers a word. Glot500 neural models cover the rest. The <code>MorphemeTokenizer</code> combines both to split words into labelled surface morphemes.</p>
+      <h2 class="section-title">Four ways into Turkic morphology, and a hybrid of them</h2>
+      <p class="section-lead">Apertium finite-state transducers give precise analyses where the lexicon covers a word. Glot500 neural models generalize beyond it, and the TurkicLex lexicon gives every language a lemmatizer and corrects the others. The <code>MorphemeTokenizer</code> combines them to split words into labelled surface morphemes.</p>
 
       <div class="grid" style="margin-bottom:2rem;">
         <div class="card">
@@ -293,6 +346,11 @@ turkicnlp.llm.ask(<span class="s">"Explain the verb form."</span>, doc=doc)</cod
           <div class="card-icon">🧠</div>
           <h3>Glot500 neural · <code>morph_neural</code></h3>
           <p>One multilingual model gives UPOS, UD features and lemmas for 22 languages: 20 trained, plus zero-shot Karakalpak, Karachay-Balkar and Nogai.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📕</div>
+          <h3>Dictionary lemmatizer · <code>lemma</code></h3>
+          <p>The <code>dictionary</code> backend gives lemmas for all 24 languages without a neural model. The lexicon also supplies words that Apertium doesn't know and replaces neural lemmas that are not words.</p>
         </div>
         <div class="card">
           <div class="card-icon">✂️</div>
@@ -319,14 +377,14 @@ tok.segment(<span class="s">"bolalarning"</span>).labeled
         </div>
         <div class="highlight">
           <h3>How the hybrid works</h3>
-          <p class="small">Every Apertium reading is turned into a segmentation by matching its tags against language-specific suffix allomorph tables, which encode vowel harmony, consonant alternations and buffer consonants. The tokenizer keeps the reading that explains the whole word, breaking ties by agreement with the neural lemma and POS. When the transducer has no reading, it segments the neural analysis instead.</p>
+          <p class="small">Every Apertium reading is turned into a segmentation by matching its tags against language-specific suffix allomorph tables, which encode vowel harmony, consonant alternations and buffer consonants. The tokenizer keeps the reading that explains the whole word, breaking ties by agreement with the neural lemma and POS. When the transducer has no reading, it segments the neural analysis instead, and the lexicon covers words that neither explains.</p>
           <table class="data-table" style="margin-top:0.6rem;border:1px solid var(--line);border-radius:10px;">
             <thead><tr><th>Exact segmentation</th><th>483 words · 20 langs</th></tr></thead>
             <tr><td>Hybrid (FST + neural)</td><td><strong style="color:var(--accent);">89%</strong></td></tr>
             <tr><td>Apertium only</td><td>79%</td></tr>
             <tr><td>Neural only</td><td>68%</td></tr>
           </table>
-          <p class="small" style="margin-top:0.8rem;margin-bottom:0;">Allomorph tables cover 23 languages. The FST path is available for the 20 with a transducer.</p>
+          <p class="small" style="margin-top:0.8rem;margin-bottom:0;">Allomorph tables cover 23 languages. The FST path is available for the 20 with a transducer. Accuracy measured with version 0.5.0, before the lexicon was added.</p>
         </div>
       </div>
     </section>
@@ -448,7 +506,7 @@ Transliterator(<span class="s">"otk"</span>, Script.OLD_TURKIC_RUNIC, Script.LAT
     <!-- ── Processors ───────────────────────────────────────────────── -->
     <section class="section" id="processors">
       <div class="section-badge">Pipeline processors</div>
-      <h2 class="section-title">15 processors, one backend switch each</h2>
+      <h2 class="section-title">16 processors, one backend switch each</h2>
       <p class="section-lead">Request processors by name and choose a backend with <code>&lt;name&gt;_backend=</code>. Solid cards load by default. Dashed cards load only when named.</p>
       <div class="proc-grid">
         <div class="proc-card"><span class="proc-name">tokenize</span><h4>Tokenization</h4><p>Sentences, tokens and words. Abbreviation lists, ordinals, quotes.</p><span class="proc-backends">rule · rule_arabic · stanza</span></div>
@@ -457,9 +515,10 @@ Transliterator(<span class="s">"otk"</span>, Script.OLD_TURKIC_RUNIC, Script.LAT
         <div class="proc-card"><span class="proc-name">morph_neural</span><h4>Neural morphology</h4><p>UPOS, features and lemmas for 22 languages.</p><span class="proc-backends">multilingual_glot500_morph</span></div>
         <div class="proc-card"><span class="proc-name">pos</span><h4>POS tagging</h4><p>UPOS, XPOS and features for 15 languages.</p><span class="proc-backends">stanza · glot500</span></div>
         <div class="proc-card"><span class="proc-name">feats</span><h4>UD features</h4><p>Morphological feature bundles.</p><span class="proc-backends">multilingual_glot500_morph</span></div>
-        <div class="proc-card"><span class="proc-name">lemma</span><h4>Lemmatization</h4><p>Neural lemmas with Turkic-aware casing.</p><span class="proc-backends">stanza · glot500_morph</span></div>
+        <div class="proc-card"><span class="proc-name">lemma</span><h4>Lemmatization</h4><p>Neural or dictionary lemmas, for all 24 languages.</p><span class="proc-backends">stanza · glot500_morph · dictionary</span></div>
         <div class="proc-card"><span class="proc-name">depparse</span><h4>Dependency parsing</h4><p>Biaffine parsers that always produce valid UD trees.</p><span class="proc-backends">stanza · glot500</span></div>
         <div class="proc-card"><span class="proc-name">ner</span><h4>Named entities</h4><p>Starlang (Turkish) and KazNERD (Kazakh). The LLM backend covers every language.</p><span class="proc-backends">stanza · llm</span></div>
+        <div class="proc-card optional"><span class="proc-name">lexicon</span><h4>Dictionary entries</h4><p>Translations, senses and forms for every word, in <code>word.entries</code>.</p><span class="proc-backends">turkiclex</span></div>
         <div class="proc-card optional"><span class="proc-name">embeddings</span><h4>Sentence embeddings</h4><p>1024-dim NLLB encoder vectors.</p><span class="proc-backends">nllb</span></div>
         <div class="proc-card optional"><span class="proc-name">translate</span><h4>Machine translation</h4><p>To any FLORES-200 language, or any language via an LLM.</p><span class="proc-backends">nllb · llm</span></div>
         <div class="proc-card optional"><span class="proc-name">sentiment</span><h4>Sentiment</h4><p>Sentence labels, with custom label sets.</p><span class="proc-backends">llm</span></div>
@@ -467,7 +526,7 @@ Transliterator(<span class="s">"otk"</span>, Script.OLD_TURKIC_RUNIC, Script.LAT
         <div class="proc-card optional"><span class="proc-name">sp_tokenize</span><h4>Subword tokenization</h4><p>Morpheme-aware SentencePiece.</p><span class="proc-backends">sentencepiece</span></div>
         <div class="proc-card optional"><span class="proc-name">asr</span><h4>Speech recognition</h4><p>Transcribe audio, then analyse it with <code>Pipeline.from_audio</code>.</p><span class="proc-backends">omnilingual_asr</span></div>
       </div>
-      <p class="small" style="margin-top:1.2rem;">Standalone tools outside the pipeline: <code>MorphemeTokenizer</code>, <code>Transliterator</code>, <code>LanguageDetection</code>, <code>SpeechRecognizer</code>, <code>turkicnlp.llm.ask</code>. Full CoNLL-U reader and writer.</p>
+      <p class="small" style="margin-top:1.2rem;">Standalone tools outside the pipeline: <code>Lexicon</code>, <code>MorphemeTokenizer</code>, <code>Transliterator</code>, <code>LanguageDetection</code>, <code>SpeechRecognizer</code>, <code>turkicnlp.llm.ask</code>. Full CoNLL-U reader and writer.</p>
     </section>
 
     <div class="divider"></div>
@@ -486,6 +545,7 @@ Transliterator(<span class="s">"otk"</span>, Script.OLD_TURKIC_RUNIC, Script.LAT
         <span><b class="b-glotm">◈</b>Glot500 morph</span>
         <span><b class="b-nllb">★</b>NLLB-200</span>
         <span><b class="b-asr">◎</b>Omnilingual ASR</span>
+        <span><b class="b-lex">▣</b>TurkicLex lexicon</span>
         <span><b class="none">–</b>not yet</span>
       </div>
       <div class="feature-wrap">
@@ -493,41 +553,41 @@ Transliterator(<span class="s">"otk"</span>, Script.OLD_TURKIC_RUNIC, Script.LAT
           <thead>
             <tr>
               <th>Language</th><th>Code</th><th>Scripts</th>
-              <th class="c">Tokenize</th><th class="c">Morph</th><th class="c">POS</th><th class="c">Lemma</th><th class="c">DepParse</th><th class="c">NER</th><th class="c">Embed</th><th class="c">MT</th><th class="c">ASR</th><th class="c">LLM</th>
+              <th class="c">Tokenize</th><th class="c">Morph</th><th class="c">POS</th><th class="c">Lemma</th><th class="c">DepParse</th><th class="c">NER</th><th class="c">Embed</th><th class="c">MT</th><th class="c">ASR</th><th class="c">Lexicon</th><th class="c">LLM</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="branch"><td colspan="13">Oghuz</td></tr>
-            <tr><td class="lang-col">Turkish</td><td class="code-col">tur</td><td>Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Azerbaijani</td><td class="code-col">aze</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">S. Azerbaijani</td><td class="code-col">azb</td><td>Arab</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Turkmen</td><td class="code-col">tuk</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Gagauz</td><td class="code-col">gag</td><td>Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr class="branch"><td colspan="13">Kipchak</td></tr>
-            <tr><td class="lang-col">Kazakh</td><td class="code-col">kaz</td><td>Cyrl, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Kyrgyz</td><td class="code-col">kir</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Tatar</td><td class="code-col">tat</td><td>Cyrl, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Bashkir</td><td class="code-col">bak</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Crimean Tatar</td><td class="code-col">crh</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Karakalpak</td><td class="code-col">kaa</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Nogai</td><td class="code-col">nog</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Kumyk</td><td class="code-col">kum</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Karachay-Balkar</td><td class="code-col">krc</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr class="branch"><td colspan="13">Karluk</td></tr>
-            <tr><td class="lang-col">Uzbek</td><td class="code-col">uzb</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Uyghur</td><td class="code-col">uig</td><td>Arab, Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr class="branch"><td colspan="13">Siberian</td></tr>
-            <tr><td class="lang-col">Sakha (Yakut)</td><td class="code-col">sah</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Altai</td><td class="code-col">alt</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Tuvan</td><td class="code-col">tyv</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Khakas</td><td class="code-col">kjh</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr class="branch"><td colspan="13">Oghur</td></tr>
-            <tr><td class="lang-col">Chuvash</td><td class="code-col">chv</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr class="branch"><td colspan="13">Arghu</td></tr>
-            <tr><td class="lang-col">Khalaj</td><td class="code-col">klj</td><td>Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr class="branch"><td colspan="13">Historical</td></tr>
-            <tr><td class="lang-col">Ottoman Turkish</td><td class="code-col">ota</td><td>Arab, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym check" title="LLM backends">✓</td></tr>
-            <tr><td class="lang-col">Old Turkic</td><td class="code-col">otk</td><td>Runic, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Oghuz</td></tr>
+            <tr><td class="lang-col">Turkish</td><td class="code-col">tur</td><td>Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Azerbaijani</td><td class="code-col">aze</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">S. Azerbaijani</td><td class="code-col">azb</td><td>Arab</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Turkmen</td><td class="code-col">tuk</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Gagauz</td><td class="code-col">gag</td><td>Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Kipchak</td></tr>
+            <tr><td class="lang-col">Kazakh</td><td class="code-col">kaz</td><td>Cyrl, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Kyrgyz</td><td class="code-col">kir</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Tatar</td><td class="code-col">tat</td><td>Cyrl, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Bashkir</td><td class="code-col">bak</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Crimean Tatar</td><td class="code-col">crh</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Karakalpak</td><td class="code-col">kaa</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Nogai</td><td class="code-col">nog</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Kumyk</td><td class="code-col">kum</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Karachay-Balkar</td><td class="code-col">krc</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Karluk</td></tr>
+            <tr><td class="lang-col">Uzbek</td><td class="code-col">uzb</td><td>Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-custom" title="Custom Stanza">▲</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-custom" title="Custom Stanza">▲</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Uyghur</td><td class="code-col">uig</td><td>Arab, Latn, Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span><span class="b-stanza" title="Stanza/UD">●</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-stanza" title="Stanza/UD">●</span><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-nllb" title="NLLB-200">★</span></td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Siberian</td></tr>
+            <tr><td class="lang-col">Sakha (Yakut)</td><td class="code-col">sah</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Altai</td><td class="code-col">alt</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Tuvan</td><td class="code-col">tyv</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Khakas</td><td class="code-col">kjh</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Oghur</td></tr>
+            <tr><td class="lang-col">Chuvash</td><td class="code-col">chv</td><td>Cyrl</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-fst" title="Apertium FST">◆</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-asr" title="Omnilingual ASR">◎</span></td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Arghu</td></tr>
+            <tr><td class="lang-col">Khalaj</td><td class="code-col">klj</td><td>Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr class="branch"><td colspan="14">Historical</td></tr>
+            <tr><td class="lang-col">Ottoman Turkish</td><td class="code-col">ota</td><td>Arab, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span><span class="b-glotm" title="Glot500 morph">◈</span></td><td class="sym"><span class="b-glotm" title="Glot500 morph">◈</span><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym"><span class="b-glot" title="Glot500 POS/parse">◇</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
+            <tr><td class="lang-col">Old Turkic</td><td class="code-col">otk</td><td>Runic, Latn</td><td class="sym"><span class="b-rule" title="Rule-based">■</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym none">–</td><td class="sym"><span class="b-lex" title="TurkicLex lexicon">▣</span></td><td class="sym check" title="LLM backends">✓</td></tr>
           </tbody>
         </table>
       </div>
@@ -551,15 +611,16 @@ Transliterator(<span class="s">"otk"</span>, Script.OLD_TURKIC_RUNIC, Script.LAT
 asr → script_detect → transliterate
   → tokenize → spellcheck → mwt
   → morph → morph_neural → pos → feats
-  → lemma → depparse → ner
-  → embeddings → sentiment → translate
-  → transliterate_back
+  → lemma → lexicon → depparse
+  → ner → embeddings → sentiment
+  → translate → transliterate_back
 
 <span class="c"># Model storage</span>
 ~/.turkicnlp/models/
   kaz/Cyrl/morph/apertium/      <span class="c"># GPL-3.0, separate</span>
+  kaz/lexicon/                  <span class="c"># TurkicLex, one file per layer</span>
   multilingual/                 <span class="c"># Glot500 checkpoints</span>
-  huggingface/                  <span class="c"># Glot500 backbone, NLLB</span>
+  huggingface/                  <span class="c"># Glot500 backbone, NLLB, ASR</span>
   stanza/, stanza_custom/</code></pre>
         </div>
       </div>
@@ -687,6 +748,7 @@ asr → script_detect → transliterate
           <h2 class="section-title">Open source, with clear boundaries</h2>
           <p>The <strong>TurkicNLP library</strong> is <strong>Apache 2.0</strong>. Use it freely in research and commercial projects.</p>
           <p><strong>Apertium FST data</strong> is <strong>GPL-3.0-or-later</strong>. It's downloaded separately at runtime and never bundled in the pip package.</p>
+          <p>The <strong>TurkicLex lexicon</strong> is <strong>CC BY-SA 4.0</strong>. Its GPL and non-commercial add-ons are downloaded only on request.</p>
           <p>Models are used under their own licenses. NLLB-200 is <strong>non-commercial</strong>. With the LLM backend, your provider's terms apply.</p>
         </div>
         <div class="highlight">
@@ -694,6 +756,7 @@ asr → script_detect → transliterate
           <table style="width:100%;font-family:var(--mono);font-size:0.82rem;border-collapse:collapse;">
             <tr><td style="padding:0.4rem 0;color:var(--ink);font-weight:600;">turkicnlp (pip)</td><td style="color:var(--accent);">Apache 2.0</td></tr>
             <tr style="border-top:1px solid var(--line);"><td style="padding:0.4rem 0;color:var(--ink);font-weight:600;">Apertium FSTs</td><td style="color:var(--accent-2);">GPL-3.0-or-later</td></tr>
+            <tr style="border-top:1px solid var(--line);"><td style="padding:0.4rem 0;color:var(--ink);font-weight:600;">TurkicLex (open)</td><td style="color:var(--accent);">CC BY-SA 4.0</td></tr>
             <tr style="border-top:1px solid var(--line);"><td style="padding:0.4rem 0;color:var(--ink);font-weight:600;">Stanza models</td><td style="color:var(--accent);">Apache 2.0</td></tr>
             <tr style="border-top:1px solid var(--line);"><td style="padding:0.4rem 0;color:var(--ink);font-weight:600;">Omnilingual ASR</td><td style="color:var(--accent);">Apache 2.0</td></tr>
             <tr style="border-top:1px solid var(--line);"><td style="padding:0.4rem 0;color:var(--ink);font-weight:600;">NLLB-200</td><td style="color:var(--muted);">CC-BY-NC-4.0</td></tr>

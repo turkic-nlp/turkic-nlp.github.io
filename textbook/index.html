@@ -219,19 +219,20 @@
         <div>
           <div class="section-badge">Built with the toolkit</div>
           <h2 class="section-title">Run every practical yourself</h2>
-          <p>The practical sections use TurkicNLP: transliteration in Chapter 3, Apertium transducers in Chapter 6, neural analysers and the morpheme tokenizer in Chapter 7, UD parsing in Chapter 8, tagging and NER (including the LLM backend) in Chapter 9, NLLB in Chapter 10 and Omnilingual ASR in Chapter 11. Install it once and follow along.</p>
+          <p>The practical sections use TurkicNLP: transliteration in Chapter 3, Apertium transducers in Chapter 6, neural analysers and the morpheme tokenizer in Chapter 7, UD parsing in Chapter 8, tagging and NER (including the LLM backend) in Chapter 9, NLLB in Chapter 10 and Omnilingual ASR in Chapter 11. One installation covers them all.</p>
           <div class="actions" style="margin-top:1rem;">
             <a class="button primary" href="/toolkit/">Explore the toolkit →</a>
             <a class="button secondary" href="/book/chapters/appendix-b.html">Appendix B: tools</a>
           </div>
         </div>
         <div>
-          <div class="install-pill"><span class="prompt">$</span> pip install "turkicnlp[all]"</div>
+          <div class="install-pill"><span class="prompt">$</span> pip install turkicnlp</div>
 <pre><code><span class="k">import</span> turkicnlp
 
 nlp = turkicnlp.Pipeline(<span class="s">"kaz"</span>)
 doc = nlp(<span class="s">"Мен мектепке бардым."</span>)
 print(doc.to_conllu())</code></pre>
+          <p class="small">The book's outputs were recorded with TurkicNLP 0.5.0. Newer versions also use the lexicon, so some lemmas and tags can differ. To reproduce the printed results, use the pinned install commands in the chapters.</p>
         </div>
       </div>
     </section>
