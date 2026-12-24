@@ -1,0 +1,14 @@
+/* TurkicLex pages; loaded after /assets/site.css */
+.lex{max-width:56rem;width:100%;margin:0 auto;flex:1}
+.lex h1{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;overflow-wrap:anywhere}
+.lex h2{margin-top:2.4rem;font-size:1.4rem}
+.lex h3{margin:1.8rem 0 .4rem;font-size:1.08rem}
+.lex a{color:var(--accent);text-decoration:underline}
+.lex dl{display:grid;grid-template-columns:9rem 1fr;gap:.3rem 1rem;margin:.6rem 0 1.4rem;line-height:1.6}
+.lex dt{color:var(--muted)}
+.lex dd{margin:0;overflow-wrap:anywhere}
+.lex code,.lex pre{font-family:var(--mono);font-size:.88em}
+.lex pre{overflow-x:auto;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);line-height:1.5}
+.lex section{scroll-margin-top:6rem}
+.lex section:target h3{color:var(--accent-2)}
+@media(max-width:36rem){.lex dl{grid-template-columns:1fr}.lex dd{margin-bottom:.5rem}}
